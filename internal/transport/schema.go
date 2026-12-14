@@ -170,17 +170,18 @@ func kindToArrowScalar(ct core.ColumnType) (arrow.DataType, error) {
 	case core.KindFloat64:
 		return arrow.PrimitiveTypes.Float64, nil
 	case core.KindDecimal:
-		// Decimal128 holds at most 38 significant digits. Precision and scale
-		// arrive as architecture-sized ints (parsed with strconv.Atoi), so
-		// bound them before the narrowing cast — an out-of-range spec must
-		// error here rather than wrap through int32. The value path (core
-		// decimalText/checkDecimalText) assumes a non-negative scale no larger
-		// than precision, so that is the transport contract too.
+		// Decimal128 holds at most 38 significant digits, and the value path
+		// (core decimalText/checkDecimalText) assumes 0 <= scale <= precision.
+		// Precision and scale arrive as architecture-sized ints (strconv.Atoi),
+		// so bound them before the narrowing int32 cast.
 		if ct.Precision <= 0 || ct.Precision > 38 {
 			return nil, fmt.Errorf("decimal precision %d out of range (1..38)", ct.Precision)
 		}
-		if ct.Scale < 0 || ct.Scale > ct.Precision {
-			return nil, fmt.Errorf("decimal scale %d out of range (0..%d)", ct.Scale, ct.Precision)
+		if ct.Scale < 0 || ct.Scale > 38 {
+			return nil, fmt.Errorf("decimal scale %d out of range (0..38)", ct.Scale)
+		}
+		if ct.Scale > ct.Precision {
+			return nil, fmt.Errorf("decimal scale %d exceeds precision %d", ct.Scale, ct.Precision)
 		}
 		return &arrow.Decimal128Type{Precision: int32(ct.Precision), Scale: int32(ct.Scale)}, nil
 	case core.KindString, core.KindJSON:

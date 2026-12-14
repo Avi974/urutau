@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.6.1](https://github.com/maltzsama/urutau/compare/v0.6.0...v0.6.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* bound decimal precision/scale and bump go-jose ([2dd39e3](https://github.com/maltzsama/urutau/commit/2dd39e34db6e13beef27274623bb6425224f3b68))
+* **transport:** bound decimal precision/scale before int32 cast ([0cd7534](https://github.com/maltzsama/urutau/commit/0cd753458b84bdd396007e61dd823fdded3ca235))
+* **transport:** make decimal scale bound a constant (CodeQL) ([c2c7756](https://github.com/maltzsama/urutau/commit/c2c775609419a7c6e7a3f951a39a7982e3de6f05))
+* **transport:** make decimal scale upper bound a constant ([9ea982f](https://github.com/maltzsama/urutau/commit/9ea982fe6a88efa69db1e5b5900f1355d886449c))
+
 ## [0.6.0](https://github.com/maltzsama/urutau/compare/v0.5.0...v0.6.0) (2026-10-18)
 
 
